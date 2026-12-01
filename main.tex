@@ -1,5 +1,6 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb}
 
 \title{601.697 Homework 2}
 \author{Qining Shen}
@@ -9,6 +10,26 @@
 
 \maketitle
 
-\section{Introduction}
+\section{Problem 1: Reachability Analysis}
+
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item True. Since the system is autonomous, starting from the same state $x$ at time $t$ and $t'$ gives the same trajectory with a time shift. Since $T-t>T-t'$, any state that can reach $\mathcal{T}$ within $T-t'$ can also reach $\mathcal{T}$ within $T-t$. Hence,
+        \[
+            \overleftarrow{R}_t(\mathcal{T})\supseteq
+            \overleftarrow{R}_{t'}(\mathcal{T}).
+        \]
+
+        \item False. The robot may reach $\mathcal{T}$ after passing through $\mathcal{F}$. For example, let $\dot{x}=1$, $t=0$, $T=2$, $\mathcal{F}=\{1\}$ and $\mathcal{T}=\{2\}$. Starting from $x=0$, the robot reaches $\mathcal{T}$ at time 2 but passes through $\mathcal{F}$ at time 1.
+
+        \item False. The reach-avoid set only requires the robot to avoid $\mathcal{F}$ before reaching $\mathcal{T}$, while the safe set requires it to avoid $\mathcal{F}$ for the whole time interval. Hence,
+        \[
+            \overleftarrow{R}_t(\mathcal{T})\cap\Omega_t(\mathcal{F})
+            \subseteq \overleftarrow{RA}_t(\mathcal{T},\mathcal{F}).
+        \]
+        For example, let $\dot{x}=1$, $t=0$, $T=2$, $\mathcal{T}=\{1\}$ and $\mathcal{F}=\{2\}$. Starting from $x=0$, the robot reaches $\mathcal{T}$ at time 1 but enters $\mathcal{F}$ at time 2. So $x=0$ is in the reach-avoid set but not in the safe set.
+    \end{enumerate}
+\end{enumerate}
 
 \end{document}
