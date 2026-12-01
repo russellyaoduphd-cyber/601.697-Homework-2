@@ -30,6 +30,47 @@
         \]
         For example, let $\dot{x}=1$, $t=0$, $T=2$, $\mathcal{T}=\{1\}$ and $\mathcal{F}=\{2\}$. Starting from $x=0$, the robot reaches $\mathcal{T}$ at time 1 but enters $\mathcal{F}$ at time 2. So $x=0$ is in the reach-avoid set but not in the safe set.
     \end{enumerate}
+
+    \item
+    \begin{enumerate}
+        \item
+        \[
+        \begin{aligned}
+            \Omega_t^+(\mathcal{F})
+            = \{x\in\mathbb{R}^n:\;&\exists u(\cdot)\in\mathcal{U}_t^T,\ 
+            \forall s\in[t,T],\\
+            &x^u_{x,t}(s)\notin\mathcal{F}\}.
+        \end{aligned}
+        \]
+        \[
+        \begin{aligned}
+            \overleftarrow{RA}_t^+(\mathcal{T},\mathcal{F})
+            = \{x\in\mathbb{R}^n:\;&\exists u(\cdot)\in\mathcal{U}_t^T,\ 
+            \exists\tau\in[t,T],\\
+            &x^u_{x,t}(\tau)\in\mathcal{T},\\
+            &\forall s\in[t,\tau],\ x^u_{x,t}(s)\notin\mathcal{F}\}.
+        \end{aligned}
+        \]
+        The robot needs to find a control that avoids $\mathcal{F}$ for the whole time interval or until it reaches $\mathcal{T}$, respectively.
+
+        \item
+        \[
+            \Omega_t^+(\mathcal{F})
+            = \mathbb{R}^n\setminus\overleftarrow{R}_t^-(\mathcal{F}).
+        \]
+        Since $x\in\overleftarrow{R}_t^-(\mathcal{F})$ means that the robot enters $\mathcal{F}$ under every admissible control, its complement consists of states from which there exists a control that avoids $\mathcal{F}$ for all $s\in[t,T]$.
+
+        \item True. Assuming the set of admissible controls is nonempty, if the robot reaches $\mathcal{T}$ under every admissible control, there exists a control under which it reaches $\mathcal{T}$.
+
+        \item False. The control that reaches $\mathcal{T}$ and the control that avoids $\mathcal{F}$ may be different.
+
+        For example, let $\dot{x}=u$, $u\in[0,1]$, $t=0$, $T=2$, $\mathcal{F}=\{1\}$ and $\mathcal{T}=\{2\}$. Starting from $x=0$, $u=1$ takes the robot to $\mathcal{T}$ and $u=0$ keeps it safe. However, the robot must pass through $\mathcal{F}$ to reach $\mathcal{T}$. Hence,
+        \[
+            0\in\overleftarrow{R}_0^+(\mathcal{T})\cap\Omega_0^+(\mathcal{F}),
+            \qquad
+            0\notin\overleftarrow{RA}_0^+(\mathcal{T},\mathcal{F}).
+        \]
+    \end{enumerate}
 \end{enumerate}
 
 \end{document}
