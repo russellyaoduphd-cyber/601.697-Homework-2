@@ -73,4 +73,136 @@
     \end{enumerate}
 \end{enumerate}
 
+
+\section{Problem 2: Feedback Nash Equilibrium in LQ Games}
+
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item For $i\in\{1,2\}$, fix the other player's equilibrium policy $u_t^j=\pi_t^j(x_t)$, $j\ne i$. From the Bellman equations,
+        \[
+            V_t^i(x_t)=\min_{u_t^i\in\mathbb{R}^{m_i}}
+            \left\{\ell_t^i(x_t,u_t^1,u_t^2)+V_{t+1}^i(x_{t+1})\right\}.
+        \]
+        Substitute the dynamics,
+        \[
+        \begin{aligned}
+            V_t^i(x_t)=\min_{u_t^i\in\mathbb{R}^{m_i}}
+            \Big\{&\ell_t^i(x_t,u_t^1,u_t^2)\\
+            &+V_{t+1}^i\left(A_tx_t+\sum_{j=1}^2 B_t^ju_t^j\right)\Big\}.
+        \end{aligned}
+        \]
+        The terminal conditions are
+        \[
+            V_T^i(x_T)=\frac{1}{2}x_T^\top Q_T^ix_T,\qquad i=1,2.
+        \]
+
+        \item $P_T^i=Q_T^i$ for $i=1,2$. Plug
+        $V_{t+1}^i(x)=\frac{1}{2}x^\top P_{t+1}^ix$ into the Bellman equations,
+        \[
+        \begin{aligned}
+            V_t^i(x_t)=\min_{u_t^i\in\mathbb{R}^{m_i}}\Big\{
+            &\frac{1}{2}x_t^\top Q_t^ix_t
+            +\frac{1}{2}\sum_{j=1}^2(u_t^j)^\top R_t^{ij}u_t^j\\
+            &+\frac{1}{2}(A_tx_t+B_t^1u_t^1+B_t^2u_t^2)^\top
+            P_{t+1}^i\\
+            &\qquad\cdot(A_tx_t+B_t^1u_t^1+B_t^2u_t^2)
+            \Big\}.
+        \end{aligned}
+        \]
+        Here the other player's action is held fixed.
+    \end{enumerate}
+
+    \item
+    \begin{enumerate}
+        \item Set the gradient of the objective in Part 1(b) with respect to $u_t^i$ equal to zero,
+        \[
+            R_t^{ii}u_t^i+(B_t^i)^\top P_{t+1}^i
+            \left(A_tx_t+\sum_{j=1}^2B_t^ju_t^j\right)=0.
+        \]
+        The Hessian with respect to $u_t^i$ is
+        \[
+            H_t^i=R_t^{ii}+(B_t^i)^\top P_{t+1}^iB_t^i.
+        \]
+        Since $R_t^{ii}\succ 0$ and $P_{t+1}^i\succeq 0$, we have
+        $H_t^i\succ 0$ (strictly convex in $u_t^i$). Hence, the first-order condition gives the unique best response to the other player's action.
+
+        \item At NE, the first-order conditions for both players hold simultaneously. From Part 2(a),
+        \[
+        \begin{aligned}
+            H_t^1u_t^1+(B_t^1)^\top P_{t+1}^1B_t^2u_t^2
+            &=-(B_t^1)^\top P_{t+1}^1A_tx_t,\\
+            (B_t^2)^\top P_{t+1}^2B_t^1u_t^1+H_t^2u_t^2
+            &=-(B_t^2)^\top P_{t+1}^2A_tx_t.
+        \end{aligned}
+        \]
+        Let
+        \[
+            M_t=
+            \begin{bmatrix}
+                H_t^1 & (B_t^1)^\top P_{t+1}^1B_t^2\\
+                (B_t^2)^\top P_{t+1}^2B_t^1 & H_t^2
+            \end{bmatrix}.
+        \]
+        Then
+        \[
+            M_t
+            \begin{bmatrix}u_t^1\\u_t^2\end{bmatrix}
+            =-\begin{bmatrix}
+                (B_t^1)^\top P_{t+1}^1A_t\\
+                (B_t^2)^\top P_{t+1}^2A_t
+            \end{bmatrix}x_t.
+        \]
+        Assuming $M_t$ is invertible, the NE policies are
+        \[
+            u_t^{i*}=\pi_t^{i*}(x_t)=K_t^ix_t,\qquad i=1,2,
+        \]
+        where
+        \[
+            \begin{bmatrix}K_t^1\\K_t^2\end{bmatrix}
+            =-M_t^{-1}\begin{bmatrix}
+                (B_t^1)^\top P_{t+1}^1A_t\\
+                (B_t^2)^\top P_{t+1}^2A_t
+            \end{bmatrix}.
+        \]
+        Note that $H_t^i\succ 0$ for both players does not imply that $M_t$ is invertible. We need this additional condition for the unique NE given above.
+    \end{enumerate}
+
+    \item
+    \begin{enumerate}
+        \item Plug $u_t^{j*}=K_t^jx_t$ into the dynamics,
+        \[
+            x_{t+1}=\left(A_t+\sum_{j=1}^2B_t^jK_t^j\right)x_t=F_tx_t.
+        \]
+        Plug the NE policies and $x_{t+1}=F_tx_t$ into the Bellman equations,
+        \[
+        \begin{aligned}
+            V_t^i(x_t)
+            &=\frac{1}{2}x_t^\top Q_t^ix_t
+            +\frac{1}{2}\sum_{j=1}^2 x_t^\top(K_t^j)^\top R_t^{ij}K_t^jx_t\\
+            &\quad+\frac{1}{2}x_t^\top F_t^\top P_{t+1}^iF_tx_t\\
+            &=\frac{1}{2}x_t^\top
+            \left[Q_t^i+\sum_{j=1}^2(K_t^j)^\top R_t^{ij}K_t^j
+            +F_t^\top P_{t+1}^iF_t\right]x_t.
+        \end{aligned}
+        \]
+        Hence,
+        \[
+            P_t^i=Q_t^i+\sum_{j=1}^2(K_t^j)^\top R_t^{ij}K_t^j
+            +F_t^\top P_{t+1}^iF_t,\qquad P_T^i=Q_T^i.
+        \]
+
+        \item Start with $P_T^1=Q_T^1$ and $P_T^2=Q_T^2$.
+
+        For $t=T-1,\ldots,0$, assuming $M_t$ is invertible,
+        \begin{enumerate}
+            \item Given $P_{t+1}^1,P_{t+1}^2$, compute $H_t^1,H_t^2$ and $M_t$.
+            \item Compute $K_t^1,K_t^2$ from Part 2(b).
+            \item Compute $F_t=A_t+B_t^1K_t^1+B_t^2K_t^2$.
+            \item Compute $P_t^1,P_t^2$ from Part 3(a).
+        \end{enumerate}
+        Since $V_T^i(x_T)=\frac{1}{2}x_T^\top Q_T^ix_T$ is quadratic, the assumption holds at $t=T$. If $V_{t+1}^i$ is quadratic for both players, Part 2(b) gives linear NE policies and Part 3(a) gives a quadratic $V_t^i$. Also, $P_t^i\succeq 0$ since $Q_t^i,R_t^{ij},P_{t+1}^i\succeq 0$. Hence, by backward induction, $V_t^i(x_t)=\frac{1}{2}x_t^\top P_t^ix_t$ with $P_t^i\succeq 0$ for all $t=0,\ldots,T$.
+    \end{enumerate}
+\end{enumerate}
+
 \end{document}
